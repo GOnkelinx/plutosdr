@@ -1,0 +1,389 @@
+pluto-radio-update 1
+version=0.1.24
+date=2026-12-24
+deb=pluto-radio_0.1.24_trixie_arm64.deb
+size=27645364
+sha256=23bab3e6a719bcba9c9eeed82d42e95a2f54d19ac78f294594d653c8d8310739
+[0.1.24 2026-12-24 en]
+- Display (Raspberry Pi touch screen): brightness setting and automatic dimming when nobody touches the screen (settings tab Station, under Screen rotation). Dimmed can also be Off (screen dark). The first tap on a dimmed screen only wakes it.
+- QO-100 DATV receive: the channel keys < Ch / Ch > go round through the stations in the wideband spectrum (BATC, or without internet the own sweep through the SDR); with no station in it, through every narrow channel N1 - N14.
+- QO-100 DATV transmit: the channel keys < Ch / Ch > step through the transmit memories; without any, through the free narrow channels N1 - N14 (busy ones in the BATC spectrum are skipped).
+- DATV transmit: sound as AAC (default; 24-48 kbit/s depending on the symbol rate, more room for the picture) or MP2 as before. Picture size and frame rate no longer change with the symbol rate; the status warns when the bit rate is very low for them. A new installation starts with 960x540 at 15 fps (your own choice is kept).
+- DATV transmit: the automatic video bit rate uses more of the transport stream (85 % instead of 75 %, minus the sound), for H.264 and H.265.
+- DATV test pictures: texts are drawn with real fonts: any character (lower case, accents, other scripts, emoji), smooth edges; the LED ticker keeps its dots.
+- Raspberry Pi: serial ports and cameras are no longer handed on to helper programs (a USB serial device could stay busy while the BATC chat ran); the automatic GPS search leaves the ports of the ADALM-Pluto and of Nordic nRF52 dongles alone.
+[0.1.24 2026-12-24 nl]
+- Scherm (Raspberry Pi aanraakscherm): instelbare helderheid en automatisch dimmen als niemand het scherm aanraakt (instellingentabblad Station, onder Schermrotatie). Gedimd kan ook Uit zijn (scherm donker). De eerste tik op een gedimd scherm maakt het alleen wakker.
+- QO-100 DATV ontvangst: de kanaaltoetsen < Ch / Ch > gaan rond langs de stations in het breedbandspectrum (BATC, of zonder internet de eigen sweep via de SDR); staat er geen station in, dan langs elk smal kanaal N1 - N14.
+- QO-100 DATV zenden: de kanaaltoetsen < Ch / Ch > gaan langs de zendgeheugens; zijn er geen, dan langs de vrije smalle kanalen N1 - N14 (wat bezet is in het BATC-spectrum wordt overgeslagen).
+- DATV zenden: geluid als AAC (standaard; 24-48 kbit/s naargelang de symboolsnelheid, meer ruimte voor het beeld) of MP2 zoals vroeger. Beeldgrootte en beelden per seconde veranderen niet meer mee met de symboolsnelheid; de status waarschuwt als de bitsnelheid er erg laag voor is. Een nieuwe installatie begint met 960x540 bij 15 fps (je eigen keuze blijft).
+- DATV zenden: de automatische videobitsnelheid gebruikt meer van de transportstroom (85 % in plaats van 75 %, min het geluid), voor H.264 en H.265.
+- DATV testbeelden: teksten met echte lettertypes: elk teken (kleine letters, accenten, andere schriften, emoji), gladde randen; de LED-lichtkrant houdt zijn lichtpuntjes.
+- Raspberry Pi: seriële poorten en camera's worden niet meer doorgegeven aan hulpprogramma's (een USB-serieel toestel kon bezet blijven terwijl de BATC-chat liep); het automatisch zoeken naar een GPS laat de poorten van de ADALM-Pluto en van Nordic nRF52-dongles met rust.
+[0.1.23 2026-12-24 en]
+- LimeSDR Mini (v1.x and 2.0): the instruments use its own range (10 MHz - 3.5 GHz) instead of the LimeSDR USB range.
+- LimeSuiteNG's SoapySDR module (driver limesuiteng) comes with the package as a spare driver for LimeSDR devices;
+  a LimeSDR that LimeSuite also finds is listed once. udev rules for the LimeSDR are now part of the package.
+[0.1.23 2026-12-24 nl]
+- LimeSDR Mini (v1.x en 2.0): de meetinstrumenten gebruiken zijn eigen bereik (10 MHz - 3,5 GHz) in plaats van dat van de LimeSDR USB.
+- De SoapySDR-module van LimeSuiteNG (driver limesuiteng) komt mee in het pakket als reservestuurprogramma voor
+  LimeSDR-toestellen; een LimeSDR die LimeSuite ook vindt, staat één keer in de lijst. De udev-regels voor de LimeSDR
+  zitten nu in het pakket.
+[0.1.22 2026-12-23 en]
+- **QO-100 DATV: tuning on the right frequency.** A tap on a station in the wideband spectrum tuned to the raw centre of BATC's coarse spectrum (often 10-30 kHz off, enough for "No lock"). It now tunes to the frequency of the station's label: the band plan channel when the station sits close to one, else the 12.5 kHz (25 kHz from 700 kS/s) grid.
+- **QO-100 DATV: < Ch / Ch >** without memory channels go to the next station in the wideband spectrum, with its own frequency and symbol rate (they kept the old symbol rate before).
+- Tip when no station is received: Dish finder > BEACON **WB DATV**. Around 0 dB means the wideband (horizontal polarisation) does not arrive: check the LNB output, LNB type under Transverter and the skew. "Let the Pluto modulate" (F5OEO firmware) changes the Pluto's sample rate, also for the receiver.
+[0.1.22 2026-12-23 nl]
+- **QO-100 DATV: afstemmen op de juiste frequentie.** Een tik op een station in het breedbandspectrum stemde af op het ruwe midden van BATC's grove spectrum (vaak 10-30 kHz ernaast, genoeg voor "Geen lock"). Nu stemt hij af op de frequentie van het label van het station: het kanaal van het bandplan als het station er dichtbij zit, anders het raster van 12,5 kHz (25 kHz vanaf 700 kS/s).
+- **QO-100 DATV: < Ch / Ch >** gaan zonder geheugenkanalen naar het volgende station in het breedbandspectrum, met zijn eigen frequentie en symboolsnelheid (voorheen bleef de oude symboolsnelheid staan).
+- Tip als er geen station binnenkomt: Schotelzoeker > BAKEN **WB DATV**. Rond 0 dB betekent dat de breedband (horizontale polarisatie) niet aankomt: controleer de uitgang van de LNB, het LNB-type bij Transverter en de skew. "Laat de Pluto moduleren" (F5OEO-firmware) verandert de samplerate van de Pluto, ook voor de ontvanger.
+[0.1.21 2026-12-23 en]
+- QO-100 dish finder: in QO-100 DATV, receive side panel Settings > Channel > Dish finder... Azimuth, elevation, LNB skew and distance from your position, a beacon meter with tone to peak the dish, and the LNB rotation.
+- Help and online manual completed: every screen, option and sub-screen described; all pages in the contents; new pictures with numbers (dish finder, Wi-Fi scanner, antenna analyser, EMI receiver, test pictures, SDR firmware).
+- Back keys: the firmware windows and the DAB+ screen now have "Back".
+- ADS-B, AIS, DRM and the other IQ decoders no longer refuse PTT as if they were LoRa; LoRa-APRS no longer opens the Meshtastic settings.
+- The ? of FST4W, ATIS, 406 MHz beacons, Horus and the QO-100 beacons opens their own help section.
+- Demo source: the made-up antenna for the antenna analyser now has a correct resonance curve.
+- Settings > Backups: CSV export and import of the memory channels and the band plan are back (under the database backup).
+- Demo source: a QPSK station (10 kBd) at 144.350 MHz, for trying the digital modulation analyser without hardware.
+[0.1.21 2026-12-23 nl]
+- QO-100-schotelzoeker: in QO-100 DATV, zijpaneel van de ontvangst Instellingen > Kanaal > Schotelzoeker... Azimut, elevatie, LNB-skew en afstand vanaf je positie, een bakenmeter met toon om de schotel op te pieken, en de draaiing van de LNB.
+- Help en online handleiding aangevuld: elk scherm, elke optie en elk subscherm beschreven; alle pagina's in de inhoud; nieuwe foto's met nummers (schotelzoeker, Wi-Fi-scanner, antenne-analyser, EMI-ontvanger, testbeelden, SDR-firmware).
+- Terug-knoppen: de firmwarevensters en het DAB+-scherm hebben nu "Terug".
+- ADS-B, AIS, DRM en de andere IQ-decoders weigeren PTT niet meer alsof ze LoRa waren; LoRa-APRS opent niet meer de Meshtastic-instellingen.
+- De ? van FST4W, ATIS, 406 MHz-bakens, Horus en de QO-100-bakens opent hun eigen helpstuk.
+- Demobron: de verzonnen antenne voor de antenne-analyser heeft nu een juiste resonantiecurve.
+- Instellingen > Back-ups: CSV-export en -import van de geheugenkanalen en het bandplan zijn terug (onder de databaseback-up).
+- Demobron: een QPSK-station (10 kBd) op 144,350 MHz, om de digitale modulatieanalyser zonder hardware te proberen.
+[0.1.20 2026-12-23 en]
+- **Test picture editor**: the text's **Style** (plain, news bar, LED ticker) and **Running text** now sit right under the text, side by side: everything of the text fits without scrolling.
+- **Back** at the top of the test pictures and the editor (instead of "< Transmit" and "< Pictures"). The key "Place the texts..." is gone: tap the larger picture or the pen on a picture.
+- Scroll bars never cover texts or switches any more, on every screen.
+- **Own colours** for the texts and their background (the pen at the end of the rows opens the colour picker); a background colour for every style, also transparent; the news bar and LED band can change colour.
+- **Texts on the camera picture**: the same texts as on the test pictures (tile **Camera** in the test pictures, key under **Source** when a camera transmits).
+- **DATV / QO-100 DATV**: the speaker / microphone tile of the radio screen at the top left (tap = Volume window, double tap = mute); the microphone level and mute now also apply to the DATV sound. The signal information is in the line on the picture (after "tap = full screen"); the key "Band plan + spectrum..." is now **Choose channel...**; a DATV transmit timeout of its own (Settings > Transmit, Never up to 24 h); the processor load in both modes.
+[0.1.20 2026-12-23 nl]
+- **Testbeeldbewerker**: **Stijl** (gewoon, nieuwsbalk, LED-lichtkrant) en **Lopende tekst** staan nu direct onder de tekst, naast elkaar: alles van de tekst past zonder scrollen.
+- **Terug** bovenaan de testbeelden en de bewerker (in de plaats van "< Zenden" en "< Beelden"). De knop "Teksten plaatsen..." is weg: tik op het grotere beeld of op het potlood op een beeld.
+- Schuifbalken liggen op geen enkel scherm nog over teksten of schakelaars.
+- **Eigen kleuren** voor de teksten en hun achtergrond (het potlood achteraan de rijen opent de kleurkiezer); een achtergrondkleur bij elke stijl, ook doorzichtig; de nieuwsbalk en de LED-band kunnen van kleur veranderen.
+- **Teksten op het camerabeeld**: dezelfde teksten als op de testbeelden (tegel **Camera** bij de testbeelden, toets onder **Bron** als een camera uitzendt).
+- **DATV / QO-100 DATV**: de luidspreker-/microfoontegel van het radioscherm linksboven (tik = venster Volume, dubbele tik = stil); het microfoonniveau en stil gelden nu ook voor het DATV-geluid. De signaalinformatie staat in de regel op het beeld (achter "tik = volledig scherm"); de knop "Bandplan + spectrum..." heet nu **Kanaal kiezen...**; een eigen zendtijdlimiet voor DATV (Instellingen > Zenden, Nooit tot 24 u); de processorbelasting in beide modes.
+[0.1.19 2026-12-23 en]
+- **DATV keys at the bottom**, as in the other modes: the two channel keys first, then **VIEW** (receive: picture or mosaic, each tap switches) or **SOURCE** (transmit: test pictures or camera, each tap switches), **TRANSMIT** where PTT is on the transceiver screen, and **Back** last (it replaces "< Transceiver" at the top). While on air TRANSMIT shows STOP in both views and **Back does not work**: stop transmitting first.
+- **Memory channels for DATV**, separate for receive and transmit, made in **Band plan + spectrum** (from the receive view for receive, from the transmit view for transmit). With memory channels the channel keys step through them, also when nobody is on them; without, the receive keys go to the next occupied channel as before. The transmit channel keys only use the transmit memory channels (grey when there are none) and also work on air: the transmission stops and restarts on the new channel. The buttons "Receive here" / "Transmit here" are gone from that page.
+- **Busy channel guard** (QO-100 DATV): you cannot transmit on a channel where BATC's wideband monitor shows another station, taking the bandwidth of both signals into account. The key then reads **CHANNEL IN USE** and a tap says which signal. Without BATC's monitor (no internet) there is no guard.
+- **Your transmit channel in red** in the spectrum under the receive picture.
+- **Test picture editor**: a separate screen to place callsign, clock, locator and your own text on every test picture, kept per picture; with a news bar and a scrolling LED ticker. New test card: a **circle card**.
+- **CPU load** of the computer under the clock (QO-100 DATV).
+- Tidier: no more "Spectrum: BATC (internet)" in the spectrum or "Outgoing: ..." over the transmit picture; the scroll bar of the settings panel no longer covers the panels' edge.
+[0.1.19 2026-12-23 nl]
+- **DATV-toetsen onderaan**, zoals in de andere modes: eerst de twee kanaaltoetsen, dan **WEERGAVE** (ontvangen: beeld of mozaïek, elke tik wisselt) of **BRON** (zenden: testbeelden of camera, elke tik wisselt), **ZENDEN** waar PTT op het transceiverscherm staat, en als laatste **Terug** (in de plaats van "< Transceiver" bovenaan). In de lucht toont ZENDEN STOP in beide weergaven en **werkt Terug niet**: stop eerst met zenden.
+- **Geheugenkanalen voor DATV**, apart voor ontvangen en zenden, gemaakt in **Bandplan + spectrum** (vanuit de ontvangstweergave voor ontvangen, vanuit de zendweergave voor zenden). Met geheugenkanalen stappen de kanaaltoetsen daardoor, ook als er niemand op zit; zonder gaan de ontvangsttoetsen zoals voorheen naar het volgende bezette kanaal. De zendkanaaltoetsen gebruiken alleen de zendgeheugenkanalen (grijs als er geen zijn) en werken ook in de lucht: de uitzending stopt en start opnieuw op het nieuwe kanaal. De knoppen "Hier ontvangen" / "Hier zenden" zijn van die pagina verdwenen.
+- **Beveiliging tegen een bezet kanaal** (QO-100 DATV): je kunt niet zenden op een kanaal waar de breedbandmonitor van BATC een ander station toont, rekening houdend met de bandbreedte van beide signalen. De toets toont dan **KANAAL BEZET** en een tik zegt welk signaal. Zonder de monitor van BATC (geen internet) is er geen beveiliging.
+- **Je zendkanaal in rood** in het spectrum onder het ontvangstbeeld.
+- **Bewerker voor testbeelden**: een apart scherm om roepnaam, klok, locator en eigen tekst op elk testbeeld te plaatsen, bewaard per beeld; met een nieuwsbalk en een lopende lichtkrant. Nieuwe testkaart: een **cirkelkaart**.
+- **CPU-belasting** van de computer onder de klok (QO-100 DATV).
+- Opgeruimd: geen "Spectrum: BATC (internet)" meer in het spectrum en geen "Uitgaand: ..." meer over het zendbeeld; de schuifbalk van het instellingenpaneel valt niet meer over de rand van de panelen.
+[0.1.18 2026-12-22 en]
+- **DATV and QO-100 DATV are now two separate modes** in MODE, with the same look. **QO-100 DATV** works as before (QO-100 converter, BATC spectrum and chat, mosaic, channel keys, receive own signal; transmits only within 2403.250-2409.750 MHz) and keeps your current DATV settings. **DATV** is for every other band: it never uses the QO-100 converter, has its own settings (starting at 1255 MHz, 333 kS), shows the spectrum of the receiver itself under the picture (tap it to tune; the channel keys jump to the next signal) and transmits within your list of transmit bands.
+- **DATV mosaic** (QO-100 DATV, receive): the switch **Picture | Mosaic** shows a tile for every station in the wideband spectrum. The receiver tunes to them in turn and keeps one picture of each; tap a tile to watch that station.
+- **16APSK and 32APSK** for DVB-S2, receive and transmit (APSK is sent 1.4 dB lower to keep the amplifier linear). They need a strong signal: about 9-10 dB MER for 16APSK, 12-13 dB for 32APSK.
+- **Fixed:** switching on "Receive own signal" while the Pluto modulates (F5OEO firmware) could make the Pluto drop off USB and freeze the program. The receiver now waits while the Pluto modulates ("Own signal: not while the Pluto modulates"), and a radio that is gone gets no more commands.
+[0.1.18 2026-12-22 nl]
+- **DATV en QO-100 DATV zijn nu twee aparte modes** in MODE, met hetzelfde uiterlijk. **QO-100 DATV** werkt zoals voorheen (QO-100-converter, BATC-spectrum en -chat, mozaïek, kanaaltoetsen, eigen signaal ontvangen; zendt alleen binnen 2403,250-2409,750 MHz) en houdt je huidige DATV-instellingen. **DATV** is voor elke andere band: het gebruikt nooit de QO-100-converter, heeft eigen instellingen (start op 1255 MHz, 333 kS), toont onder het beeld het spectrum van de ontvanger zelf (tik erin om af te stemmen; de kanaaltoetsen springen naar het volgende signaal) en zendt binnen je lijst van zendbanden.
+- **DATV-mozaïek** (QO-100 DATV, ontvangen): de schakelaar **Beeld | Mozaïek** toont een tegel voor elk station in het breedbandspectrum. De ontvanger stemt er beurtelings op af en bewaart van elk één beeld; tik op een tegel om naar dat station te kijken.
+- **16APSK en 32APSK** voor DVB-S2, ontvangen en zenden (APSK wordt 1,4 dB lager uitgezonden om de versterker lineair te houden). Ze vragen een sterk signaal: ongeveer 9-10 dB MER voor 16APSK, 12-13 dB voor 32APSK.
+- **Opgelost:** "Eigen signaal ontvangen" aanzetten terwijl de Pluto zelf moduleert (F5OEO-firmware) kon de Pluto van USB doen vallen en het programma laten vastlopen. De ontvanger wacht nu zolang de Pluto moduleert ("Eigen signaal: niet terwijl de Pluto moduleert"), en een radio die weg is krijgt geen opdrachten meer.
+[0.1.17 2026-12-22 en]
+- **DATV spectrum of the whole wideband transponder**: under the received picture the 9 MHz (10490.5-10499.5 MHz) in the look of BATC's wideband monitor: green bars, dB and MHz lines, the band plan channels as blue dashes, and above every signal its symbol rate and frequency. With internet the data come from BATC's monitor; without, the receiver sweeps the 9 MHz itself. **Tap a signal** to receive it with its symbol rate.
+- **DATV side panel** works as on the transceiver screen: lips **Settings** and **Chat**, close with **>**, drag a lip for the width (remembered per view). The **TX** key is now in the top bar and the channel keys under the spectrum, so they are always in sight.
+- **BATC chat** in the DATV screen (lip **Chat**): the last 100 messages of the QO-100 wideband chat, a count on the lip for new ones. Reading needs no name; to write, register with **/nick Callsign Name**.
+- **DATV receive view**: drag the grip between picture and spectrum for a taller spectrum or a larger picture (double tap = normal).
+- **Transmit bands**: the QO-100 uplink ranges are now rows of the list of transmit bands ("QO-100 SSB/CW" 2400.005-2400.490 MHz, "QO-100 DATV" 2403.250-2409.750 MHz) and apply only to those two modes; a row that is switched off stops transmitting in its mode.
+[0.1.17 2026-12-22 nl]
+- **DATV-spectrum van de hele breedbandtransponder**: onder het ontvangen beeld de 9 MHz (10490,5-10499,5 MHz) in de stijl van BATC's breedbandmonitor: groene balken, dB- en MHz-lijnen, de kanalen van het bandplan als blauwe streepjes, en boven elk signaal zijn symboolsnelheid en frequentie. Met internet komen de gegevens van BATC's monitor; zonder sweept de ontvanger de 9 MHz zelf. **Tik op een signaal** om het met zijn symboolsnelheid te ontvangen.
+- **DATV-zijpaneel** werkt zoals op het transceiverscherm: lipjes **Instellingen** en **Chat**, sluiten met **>**, een lipje slepen voor de breedte (onthouden per weergave). De toets **TX** staat nu in de bovenste balk en de kanaaltoetsen onder het spectrum, zodat ze altijd zichtbaar zijn.
+- **BATC-chat** in het DATV-scherm (lipje **Chat**): de laatste 100 berichten van de QO-100-breedbandchat, een getal op het lipje bij nieuwe berichten. Lezen kan zonder naam; om te schrijven registreer je met **/nick Roepnaam Naam**.
+- **DATV-ontvangstweergave**: sleep het greepje tussen beeld en spectrum voor een hoger spectrum of een groter beeld (dubbeltik = normaal).
+- **Zendbanden**: de QO-100-uplinkbereiken zijn nu rijen van de lijst van zendbanden ("QO-100 SSB/CW" 2400,005-2400,490 MHz, "QO-100 DATV" 2403,250-2409,750 MHz) en gelden alleen voor die twee modes; een rij die uit staat stopt het zenden in zijn mode.
+[0.1.16 2026-12-21 en]
+- **SDR firmware** (Settings > Update): shows the firmware of every connected radio and whether a newer one exists, and writes it only when you ask (never while transmitting). For the Pluto also the settings inside the Pluto itself, which can be kept through a firmware update.
+- **DATV with F5OEO's Pluto firmware**: the DATV screen shows the Pluto's state (over MQTT), and with **Let the Pluto modulate** the Pluto makes the DVB-S2 signal itself; the program sends the transport stream over the network. After STOP the program puts the Pluto's sample rate back.
+- **DATV camera**: a rotated camera fills the picture; no more test card at the start; **Zoom** (also out: whole picture, 0.75x) and **move the picture** with arrow keys. Arrows without room to move are grey.
+- **DATV screen**: the side panel folds in with the handle on its left edge (transmit view: a larger picture) or gets wider when the handle is dragged; test pictures and a channel picker with the QO-100 band plan; a page about the test set-up.
+- **QO-100 transmit limits**: SSB/CW transmits only on 2400.005-2400.490 MHz, DATV only with its centre on 2403.250-2409.750 MHz.
+- **Band plan**: the segments of the QO-100 narrowband transponder (beacons, CW, digital modes, SSB, emergency frequency, ...) in the strip under the waterfall.
+- **RTL-SDR**: choice of the kind of stick and direct sampling for HF.
+- **Fan on a GPIO pin** (Raspberry Pi): on above a set temperature, off at power-off.
+- **Fixed**: the transmit clock and the transmit timeout ran too fast while the Pluto modulated itself; the scroll bar of the DATV panel sits against the screen edge.
+[0.1.16 2026-12-21 nl]
+- **SDR-firmware** (Instellingen > Update): toont per aangesloten radio de firmware en of er een nieuwere is, en schrijft ze alleen op jouw vraag (nooit tijdens het zenden). Voor de Pluto ook de instellingen in de Pluto zelf, die bij een firmware-update behouden kunnen blijven.
+- **DATV met de Pluto-firmware van F5OEO**: het DATV-scherm toont de toestand van de Pluto (via MQTT), en met **De Pluto laten moduleren** maakt de Pluto zelf het DVB-S2-signaal; het programma stuurt de transportstroom over het netwerk. Na STOP zet het programma de samplefrequentie van de Pluto terug.
+- **DATV-camera**: een gedraaide camera vult het beeld; geen testbeeld meer bij het starten; **Zoom** (ook uitzoomen: heel beeld, 0,75×) en het beeld **verschuiven** met pijltoetsen. Pijlen zonder ruimte om te verschuiven zijn grijs.
+- **DATV-scherm**: het zijpaneel klapt in met het handvat aan de linkerrand (zendweergave: groter beeld) of wordt breder door het handvat te slepen; testbeelden en een kanaalkiezer met de QO-100-bandplan; uitleg over de testopstelling.
+- **QO-100 zendgrenzen**: SSB/CW zendt alleen op 2400,005-2400,490 MHz, DATV alleen met het midden op 2403,250-2409,750 MHz.
+- **Bandplan**: de indeling van de QO-100-smalbandtransponder (bakens, CW, digimodes, SSB, noodfrequentie, ...) in de strook onder de waterval.
+- **RTL-SDR**: keuze van de soort stick en directe sampling voor HF.
+- **Ventilator op een GPIO-pin** (Raspberry Pi): aan boven een ingestelde temperatuur, uit bij het uitschakelen.
+- **Hersteld**: de zendklok en de zendtime-out liepen te snel terwijl de Pluto zelf moduleerde; de schuifbalk van het DATV-paneel staat tegen de schermrand.
+[0.1.15 2026-12-21 en]
+- **Transmitting with CTCSS fixed**: the carrier dropped out about 30 times a second for a few milliseconds (Pluto, LimeSDR), so other radios did not recognise the CTCSS tone and kept their squelch closed. Transmit samples now go to the radio from their own thread; the signal is continuous (checked on a spectrum analyser).
+- **Settings in a database**: settings, memory channels, band plan, DAB stations, QSO log and instrument presets are kept in one database. Older files are taken over once; nothing is lost.
+- **Backups**: a backup of the database now or on a schedule (day and time, optionally at start-up when one is due), with or without recordings and pictures, to a USB stick, an external disk, a NAS or a folder; restore from the same place.
+- **Side panel with tabs** on the radio screen, over the whole height of spectrum and waterfall, with the settings of the current mode under Setup; the buttons scroll when they do not fit.
+- **Band plan editor**: colour per category with a new colour picker (none, basic colours, custom colour), favourite tick on the buttons; QO-100 buttons moved to MODE; the two CW modes are one now.
+- **Repeater shift in the TX panel**, author on the welcome screen, LoRa presets with 3 decimals.
+- **IQ recorder** with a stop button; several controllers can be connected (one of each kind per function).
+- **New instruments**: EMI receiver (CISPR detectors, limit lines; when a limit line lies outside the scan, the scan moves to it), antenna analyser, Wi-Fi scanner (networks, channel use, time graph, SDR spectrum).
+- **Settings**: Tasks shows network, disk and memory graphs; keyboard layout has its own tab; Bluetooth shows progress while scanning and connecting, and forgetting a device works again.
+- **Many new decoders** (receive only, tested on synthetic signals; real signals may still show problems):
+  - weak signal and digital voice: MSK144, Q65, FST4, FST4W, JT65, FreeDV, M17, FSQ, PI4, OPERA, NXDN, dPMR, P25 (identities);
+  - pagers and data: FLEX, LoRa-APRS, RDS-TMC, ATIS, 5-tone selcall, ICAO SELCAL, MDC1200, ALE 2G, CCIR 493, FleetSync, UV-K5 messages, R09, SITOR-A, SITOR-B, EFR;
+  - aviation and navigation: VDL Mode 2, HFDL, UAT 978, Inmarsat Aero, VOR, ILS localizer and glide path, marker beacons, DGPS, GBAS, GPS L1 position;
+  - satellites: Meteor-M LRPT, Inmarsat-C EGC, ORBCOMM, FUNcube, COSPAS-SARSAT 406, Iridium (ring alerts, time, pager messages);
+  - radiosondes: RS41 (with temperature and humidity), RS92, M10, M20, DFM, iMet, LMS6, MRZ, Horus Binary;
+  - broadcast and time: DRM, DRM+, HamDRM, DCF77, MSF, TDF, WWV, RWM, BPM;
+  - networks (cell information only, no calls, no identities): TETRA, TETRAPOL, GSM, DECT, LTE, LTE-M, NB-IoT, Sigfox, Bluetooth LE;
+  - sensors: more ISM devices, tyre pressure, doorbells and alarm sensors.
+- **Fixed**: the waterfall stood still at a span of 2 MHz with the receiver LO beside the frequency; the BAND panel on the Pi.
+[0.1.15 2026-12-21 nl]
+- **Zenden met CTCSS hersteld**: de draaggolf viel ongeveer 30 keer per seconde enkele milliseconden weg (Pluto, LimeSDR). Andere toestellen herkenden de CTCSS-toon daardoor niet en hielden hun squelch dicht. De zendsamples gaan nu vanuit een eigen thread naar de radio; het signaal is ononderbroken (nagemeten met een spectrumanalyser).
+- **Instellingen in een database**: instellingen, geheugenkanalen, bandplan, DAB-zenders, QSO-logboek en voorinstellingen van de instrumenten staan in één database. Oudere bestanden worden één keer overgenomen; er gaat niets verloren.
+- **Back-ups**: een back-up van de database meteen of volgens een schema (dag en uur, desgewenst bij het opstarten als er een te laat is), met of zonder opnames en foto's, naar een USB-stick, een externe schijf, een NAS of een map; terugzetten vanaf dezelfde plaats.
+- **Zijpaneel met tabbladen** op het radioscherm, over de volle hoogte van spectrum en waterval, met de instellingen van de huidige mode onder Setup; de knoppen schuiven als ze niet passen.
+- **Bandplan-editor**: kleur per categorie met een nieuwe kleurkiezer (geen, basiskleuren, eigen kleur), favorietvinkje op de knoppen; de QO-100-knoppen staan nu onder MODE; de twee CW-modes zijn er nu één.
+- **Repeatershift in het TX-paneel**, auteur op het welkomstscherm, LoRa-voorinstellingen met 3 decimalen.
+- **IQ-recorder** met stopknop; meerdere controllers kunnen aangesloten worden (één van elke soort per functie).
+- **Nieuwe instrumenten**: EMI-ontvanger (CISPR-detectoren, limietlijnen; ligt een limietlijn buiten de scan, dan schuift de scan ernaartoe), antenne-analyser, Wi-Fi-scanner (netwerken, kanaalbezetting, tijdgrafiek, SDR-spectrum).
+- **Instellingen**: Taken toont grafieken van netwerk, schijf en geheugen; de toetsenbordindeling heeft een eigen tabblad; Bluetooth toont de voortgang bij zoeken en verbinden, en een toestel vergeten werkt weer.
+- **Veel nieuwe decoders** (enkel ontvangst, getest met synthetische signalen; echte signalen kunnen nog problemen geven):
+  - zwakke signalen en digitale spraak: MSK144, Q65, FST4, FST4W, JT65, FreeDV, M17, FSQ, PI4, OPERA, NXDN, dPMR, P25 (identiteiten);
+  - semafoons en data: FLEX, LoRa-APRS, RDS-TMC, ATIS, 5-toons selcall, ICAO SELCAL, MDC1200, ALE 2G, CCIR 493, FleetSync, UV-K5-berichten, R09, SITOR-A, SITOR-B, EFR;
+  - luchtvaart en navigatie: VDL Mode 2, HFDL, UAT 978, Inmarsat Aero, VOR, ILS-localizer en -glijpad, markerbakens, DGPS, GBAS, GPS L1-positie;
+  - satellieten: Meteor-M LRPT, Inmarsat-C EGC, ORBCOMM, FUNcube, COSPAS-SARSAT 406, Iridium (ring alerts, tijd, semafoonberichten);
+  - radiosondes: RS41 (met temperatuur en vochtigheid), RS92, M10, M20, DFM, iMet, LMS6, MRZ, Horus Binary;
+  - omroep en tijd: DRM, DRM+, HamDRM, DCF77, MSF, TDF, WWV, RWM, BPM;
+  - netwerken (enkel celinformatie, geen gesprekken, geen identiteiten): TETRA, TETRAPOL, GSM, DECT, LTE, LTE-M, NB-IoT, Sigfox, Bluetooth LE;
+  - sensoren: meer ISM-toestellen, bandenspanning, deurbellen en alarmsensoren.
+- **Hersteld**: de waterval stond stil bij een span van 2 MHz met de ontvanger-LO naast de frequentie; het BAND-paneel op de Pi.
+[0.1.14 2026-12-19 en]
+- **New meter beside the frequency**: like a transceiver, with S/Po (S-meter on receive, power on transmit), ALC and COMP (speech compressor, how many dB it holds back). Squelch is a yellow line and triangle on the S/Po bar; drag it as before. The decoder view shows only the S/Po bar.
+- **Volume tile with VU meters**: smaller icons, a VU behind the speaker and the microphone value. A muted microphone colours icon and value red; a headset that mutes itself only colours the icon red, struck out. The "MIC OFF" text is gone.
+- **TX shift in MHz**: a shift of 1 MHz or more is shown in MHz.
+- **Frequency digits**: all digits stand on one line again; a smaller font for frequencies of 10 digits or more.
+[0.1.14 2026-12-19 nl]
+- **Nieuwe meter naast de frequentie**: zoals op een transceiver, met S/Po (S-meter bij ontvangen, vermogen bij zenden), ALC en COMP (spraakcompressor, hoeveel dB hij tegenhoudt). De squelch is een gele lijn en driehoekje op de S/Po-balk; slepen werkt zoals vroeger. De decoderweergave toont alleen de S/Po-balk.
+- **Volumetegel met VU-meters**: kleinere iconen, een VU achter de waarde van luidspreker en microfoon. Een gemute microfoon kleurt icoon en waarde rood; een headset die zichzelf dempt kleurt alleen het icoon rood, doorstreept. De tekst "MIC OFF" is weg.
+- **TX shift in MHz**: een shift van 1 MHz of meer staat in MHz.
+- **Cijfers van de frequentie**: alle cijfers staan weer op één lijn; een kleiner lettertype voor frequenties van 10 cijfers of meer.
+[0.1.13 2026-12-19 en]
+- **No more hum in FM**: the receiver no longer tunes exactly to your frequency but 100 kHz beside it; the program shifts the channel back. A repeater's CTCSS tone no longer turns into a humming buzz through the receiver's DC correction. You see no difference; Settings > Receive > "Receiver LO beside the frequency" (Off = as before).
+- **Bluetooth headset**: after a restart the sound now returns to the Bluetooth headset by itself, also when it was still busy for a moment at the start.
+- **Restart the program**: a new button in the power window (next to MENU) restarts only the program, in a few seconds.
+[0.1.13 2026-12-19 nl]
+- **Geen brom meer in FM**: de ontvanger stemt niet meer precies op je frequentie af maar 100 kHz ernaast; het programma schuift het kanaal terug. De CTCSS-toon van een relais wordt niet langer een brommende zoem door de DC-correctie van de ontvanger. Je ziet geen verschil; Instellingen > Ontvangen > "LO van de ontvanger naast de frequentie" (Uit = zoals vroeger).
+- **Bluetooth-headset**: na een herstart gaat het geluid nu vanzelf terug naar de Bluetooth-headset, ook als die bij de start nog even bezet was.
+- **Het programma herstarten**: een nieuwe knop in het uitzetvenster (naast MENU) herstart alleen het programma, in enkele seconden.
+[0.1.12 2026-12-18 en]
+- **Memory channels** (soft key MEMORY): up to 1000 channels with name, mode, frequency, shift or split, CTCSS/DTCS and filter, in **groups** like an Icom radio. Tap a channel to use it, hold it to edit, move or delete it. A new installation brings lists of Belgian repeaters (2 m, 70 cm, 23 cm, D-STAR); channels you already have are never changed.
+- **Backups**: export and import all memory groups as a CSV file, also Icom CSV files (as a new group, added to a group, or replacing a group).
+- **Header chips**: the tuning step, the memory channel and the voice memory are chips: tap = list, mouse wheel = next/previous. A single tap on the voice memory sends it, a double tap opens the voice memory window.
+- **Filters**: three filters per mode with a bandwidth you choose (SSB 1.5-3.5 kHz, CW 100 Hz-1.2 kHz, AM 3-15 kHz, FM 5.5-25 kHz), for receive and transmit. The chip shows the bandwidth ("2.4K"), the spectrum shows the filter shape.
+- **FM**: DTMF keypad and 1750 Hz tone, DTCS codes; the FM deviation follows the filter.
+- **Header**: shorter chips (SQL, GAIN), the S-meter on the right.
+- **FM receive**: the CTCSS tone is filtered out of the audio much better (steeper 300 Hz high-pass plus a notch on the tone): no hum any more.
+- **Fixed**: after a restart the sound did not return to a Bluetooth headset that connects a few seconds later.
+[0.1.12 2026-12-18 nl]
+- **Geheugenkanalen** (functietoets GEHEUGEN): tot 1000 kanalen met naam, mode, frequentie, shift of split, CTCSS/DTCS en filter, in **groepen** zoals bij een Icom. Tik op een kanaal om het te gebruiken, houd het vast om het te bewerken, te verplaatsen of te wissen. Een nieuwe installatie krijgt lijsten met Belgische relais (2 m, 70 cm, 23 cm, D-STAR); kanalen die je al hebt, worden nooit veranderd.
+- **Back-ups**: alle geheugengroepen exporteren en importeren als CSV-bestand, ook Icom-CSV-bestanden (als nieuwe groep, toegevoegd aan een groep, of een groep vervangend).
+- **Labels bovenaan**: de afstemstap, het geheugenkanaal en het spraakgeheugen zijn knopjes: tik = lijst, muiswiel = volgende/vorige. Eén tik op het spraakgeheugen zendt het, een dubbeltik opent het venster met de spraakgeheugens.
+- **Filters**: drie filters per mode met een bandbreedte naar keuze (SSB 1,5-3,5 kHz, CW 100 Hz-1,2 kHz, AM 3-15 kHz, FM 5,5-25 kHz), voor ontvangen en zenden. Het label toont de bandbreedte ("2.4K"), het spectrum toont de filtervorm.
+- **FM**: DTMF-toetsenblok en 1750 Hz-toon, DTCS-codes; de FM-zwaai volgt het filter.
+- **Bovenaan**: kortere labels (SQL, GAIN), de S-meter rechts.
+- **FM-ontvangst**: de CTCSS-toon wordt veel beter uit het geluid gefilterd (steiler 300 Hz-hoogdoorlaatfilter plus een notch op de toon): geen brom meer.
+- **Opgelost**: na een herstart ging het geluid niet terug naar een Bluetooth-headset die enkele seconden later verbindt.
+[0.1.11 2026-12-18 en]
+- **Voice**: microphone EQ (presence boost), ALC against SSB splatter, a roger beep, and **VOX** (in the Volume window, off after every start). Settings > Transmit, section Voice.
+- **Voice memories** (soft key VOICE in FM, AM, USB, LSB): 8 messages of up to 60 s with names; record, listen on the speaker, send once or repeated, import a WAV file from a USB stick.
+- **Volume**: the tile shows speaker and microphone on two lines; mouse wheel over a line changes it, double tap mutes it (red). The Volume window has mute keys, LED level meters for speaker and microphone, VOX with its threshold, and **Devices** for the sound card. The microphone level now runs 0-100 % with the gain in dB; your setting is kept.
+- **Network control**: a Hamlib rigctld port for WSJT-X, fldigi, Gpredict and logbooks (Settings > Controls; PTT over the network only when you allow it).
+- **QO-100 beacons**: decoders for the text of the middle PSK beacon and the DX spots of the multimedia beacon (decoder group Satellite).
+- **QO-100 DATV**: channel 14 (10499.25 MHz) added.
+- **Safer start**: the Pluto's transmitter is made quiet when the program opens it, also after a crash.
+- **Fixed**: after QO-100, choosing MeshCore or another decoder showed 10 GHz frequencies and ignored a typed frequency.
+[0.1.11 2026-12-18 nl]
+- **Spraak**: microfoon-EQ (presence-boost), ALC tegen SSB-splatter, een roger-piep, en **VOX** (in het venster Volume, uit na elke start). Instellingen > Zenden, deel Spraak.
+- **Spraakgeheugens** (functietoets SPRAAK in FM, AM, USB, LSB): 8 berichten van tot 60 s met namen; opnemen, beluisteren op de luidspreker, eenmaal of herhaald zenden, een WAV-bestand importeren van een USB-stick.
+- **Volume**: de tegel toont luidspreker en microfoon op twee regels; het muiswiel boven een regel verandert hem, dubbeltikken dempt hem (rood). Het venster Volume heeft demptoetsen, LED-niveaumeters voor luidspreker en microfoon, VOX met zijn drempel, en **Toestellen** voor de geluidskaart. Het microfoonniveau loopt nu van 0 tot 100 % met de versterking in dB; je instelling blijft behouden.
+- **Bediening via het netwerk**: een Hamlib-rigctld-poort voor WSJT-X, fldigi, Gpredict en logboeken (Instellingen > Bediening; PTT via het netwerk alleen als je dat toelaat).
+- **QO-100-bakens**: decoders voor de tekst van het middelste PSK-baken en de DX-spots van het multimediabaken (decodergroep Satelliet).
+- **QO-100 DATV**: kanaal 14 (10499,25 MHz) toegevoegd.
+- **Veiliger starten**: de zender van de Pluto wordt stil gezet wanneer het programma hem opent, ook na een crash.
+- **Opgelost**: na QO-100 toonde MeshCore of een andere decoder frequenties van 10 GHz en werd een getypte frequentie genegeerd.
+[0.1.10 2026-12-18 en]
+- **Crystal correction** (Settings > Station): one correction for receiving and transmitting, because the radio uses one crystal for both. Your value is kept.
+- **Calibration**: choose where the correction comes from: internet time (NTP), the network clock (PTP, Raspberry Pi), a DAB transmitter, manual, or an external reference (then no correction at all). Every measurement asks before its value is applied; NTP needs at least 10 minutes; every measurement has a time limit and stops when you leave the Station tab.
+- **QO-100**: transmitting uses the crystal correction only; receiving uses the beacon calibration, which now stays right when the crystal correction changes.
+- **GPS**: choose the port and the speed (also 38400 and 115200 Bd, e.g. Holux M-215), or search all ports with Scan. 4800 Bd now works on the Raspberry Pi.
+- **Position**: from the GPS or typed by hand (locator, latitude, longitude, with conversion both ways). The GPS position is updated at an interval you choose; without GPS data for a while the manual position is used again.
+[0.1.10 2026-12-18 nl]
+- **Kristalcorrectie** (Instellingen > Station): één correctie voor ontvangen en zenden, want de radio gebruikt één kristal voor beide. Je waarde blijft bewaard.
+- **Kalibratie**: kies waar de correctie vandaan komt: internettijd (NTP), de netwerkklok (PTP, Raspberry Pi), een DAB-zender, handmatig, of een externe referentie (dan geen correctie). Elke meting vraagt eerst of de waarde mag worden overgenomen; NTP vraagt minstens 10 minuten; elke meting heeft een tijdslimiet en stopt als je het tabblad Station verlaat.
+- **QO-100**: zenden gebruikt alleen de kristalcorrectie; ontvangen gebruikt de bakencalibratie, die nu juist blijft als de kristalcorrectie verandert.
+- **GPS**: kies de poort en de snelheid (ook 38400 en 115200 Bd, bv. Holux M-215), of doorzoek alle poorten met Zoeken. 4800 Bd werkt nu ook op de Raspberry Pi.
+- **Positie**: van de GPS of met de hand ingevoerd (locator, breedte- en lengtegraad, met omzetting in beide richtingen). De GPS-positie wordt bijgewerkt met een interval naar keuze; zonder GPS-gegevens wordt na een tijd weer de manuele positie gebruikt.
+[0.1.9 2026-12-17 en]
+- **DAB+ radio** (MENU > DAB+ radio): listen to digital broadcast radio, with a scan of all channels, a station list, the running text and the pictures of the station. The stations found, the last station and its settings are remembered. The radio must reach 174 - 240 MHz.
+- **Band plan**: Digital radio DAB+ goes to the channel you listened to last and shows 2 MHz, so that you see the signal; the channels are in the strip.
+- **Span of the spectrum**: the SPECTRUM key, its list and the text at the top right of the spectrum now show the same value. New choices: 2 MHz, 1 MHz, 500, 250, 200, 100, 50, 25, 20, 10, 5 and 2 kHz.
+[0.1.9 2026-12-17 nl]
+- **DAB+ radio** (MENU > DAB+ radio): luister naar digitale omroepradio, met zoeken over alle kanalen, een zenderlijst, de lopende tekst en de plaatjes van de zender. De gevonden zenders, de laatste zender en zijn instellingen worden onthouden. De radio moet 174 - 240 MHz aankunnen.
+- **Bandplan**: Digitale radio DAB+ gaat naar het kanaal dat je het laatst beluisterde en toont 2 MHz, zodat je het signaal ziet; de kanalen staan in de strook.
+- **Bandbreedte van het spectrum**: de toets SPECTRUM, de lijst en de tekst rechtsboven in het spectrum tonen nu dezelfde waarde. Nieuwe keuzes: 2 MHz, 1 MHz, 500, 250, 200, 100, 50, 25, 20, 10, 5 en 2 kHz.
+[0.1.8 2026-12-17 en]
+- **ADALM-Pluto without sound and transmitting**: with some Plutos nothing was heard, no decoder worked and the message "Transmitting is not possible at this sample rate" appeared. They report a sample rate that is 1 Hz lower; that is now accepted.
+- **Demo instead of your radio**: when the radio was not ready yet at power-on, the program stayed on the demo signals, where nothing is really transmitted. It now switches to the radio as soon as that is ready, and says so when you transmit on the demo.
+- **Headset**: a USB headset is now used by itself, also another one than the last time and one that is plugged in later. Before, the sound could go to the headphone socket of the Raspberry Pi and the microphone stayed off. Your own choice still goes first.
+- **Microphone**: a microphone that is switched off or nearly at zero in the sound card itself is switched on.
+- **Mute button**: "microphone off" on the headset (with some headsets also raising the microphone arm) no longer switches the sound off.
+- **Transmitting**: a message when TX POWER is 0 % (nothing goes out then) or when there is no microphone.
+- **Frequency out of range**: a message when the radio cannot tune to a frequency, and it never transmits on another frequency instead. A standard ADALM-Pluto works from 325 to 3800 MHz: no 2 m or 4 m.
+- **Crash**: closing a window, for example with BAND > Custom frequency, could stop the program.
+- **Power button** (Raspberry Pi): a red button in MENU to restart the Raspberry Pi or to switch it off safely.
+- **QO-100 in BAND**: one tap to QO-100 SSB / CW or QO-100 DATV, and one tap back to any other band. The transverter settings switch along by themselves.
+- **Bands**: after choosing a band, tuning and transmitting stay inside that band; **Custom frequency** makes everything free again. Bands that your radio cannot receive are grey.
+- **DATV with H.265 on a Raspberry Pi 4**: the picture is now made fast enough.
+- **QO-100 transmit frequency**: a repeater shift that was still set no longer counts on QO-100.
+- **LNB for QO-100**: choose your kind of LNB in Settings > Transverter, also one with two outputs and its own LO for DATV (Octagon Twin). The program shows what arrives at the radio and takes the right LO by itself, also from the band plan.
+- **Band plan**: an arrow in front of the title goes back to the previous window.
+[0.1.8 2026-12-17 nl]
+- **ADALM-Pluto zonder geluid en zonder zenden**: bij sommige Pluto's was er niets te horen, werkte geen decoder en kwam de melding "Zenden is niet mogelijk bij deze samplerate". Ze melden een samplerate die 1 Hz lager is; dat wordt nu aanvaard.
+- **Demo in plaats van je radio**: was de radio bij het aanzetten nog niet klaar, dan bleef het programma op de demosignalen staan, waar niets echt wordt gezonden. Het schakelt nu over zodra de radio klaar is, en meldt het als je op de demo zendt.
+- **Headset**: een USB-headset wordt nu vanzelf gebruikt, ook een andere dan de vorige keer en een die later wordt ingestoken. Vroeger kon het geluid naar de koptelefoonplug van de Raspberry Pi gaan en bleef de microfoon uit. Je eigen keuze gaat nog altijd voor.
+- **Microfoon**: een microfoon die in de geluidskaart zelf uit of bijna op nul staat, wordt ingeschakeld.
+- **Mute-knop**: "microfoon uit" op de headset (bij sommige headsets ook de microfoonarm omhoog) zet het geluid niet meer uit.
+- **Zenden**: een melding als TX-VERMOGEN op 0 % staat (dan gaat er niets uit) of als er geen microfoon is.
+- **Frequentie buiten bereik**: een melding als de radio niet op een frequentie kan afstemmen, en hij zendt dan nooit op een andere frequentie. Een standaard ADALM-Pluto werkt van 325 tot 3800 MHz: geen 2 m of 4 m.
+- **Crash**: bij het sluiten van een venster, bijvoorbeeld met BAND > Eigen frequentie, kon het programma stoppen.
+- **Aan/uit-knop** (Raspberry Pi): een rode knop in MENU om de Raspberry Pi te herstarten of veilig uit te zetten.
+- **QO-100 in BAND**: in één tik naar QO-100 SSB / CW of QO-100 DATV, en in één tik terug naar een andere band. De transverterinstellingen schakelen vanzelf mee.
+- **Banden**: na het kiezen van een band blijven afstemmen en zenden binnen die band; **Eigen frequentie** maakt alles weer vrij. Banden die je radio niet kan ontvangen, zijn grijs.
+- **DATV met H.265 op een Raspberry Pi 4**: het beeld wordt nu snel genoeg gemaakt.
+- **Zendfrequentie op QO-100**: een repeatershift die nog ingesteld stond, telt niet meer mee op QO-100.
+- **LNB voor QO-100**: kies je soort LNB in Instellingen > Transverter, ook een met twee uitgangen en een eigen LO voor DATV (Octagon Twin). Het programma toont wat er aan de radio aankomt en neemt vanzelf de juiste LO, ook vanuit het bandplan.
+- **Bandplan**: een pijltje voor de titel gaat terug naar het vorige venster.
+[0.1.7 2026-12-17 en]
+- **Band plan**: a coloured strip under the waterfall shows what the frequencies are used for, from 150 kHz to 6 GHz: amateur bands with their parts, broadcast, aviation, maritime, CB and PMR446, mobile phone, satellites and more. Tap the strip for a list; a tap on a line tunes to it and sets the mode. Also in BAND > Band plan.
+- **Your own band plan**: the plan is a text file (bandplan.txt) that you can change; an update never overwrites your changes. Settings > Receive switches the strip on or off and reads the file again.
+- **Service log**: also contains the band plan.
+- **Radio pulled out**: after plugging it in again the radio (ADALM-Pluto, LimeSDR, HackRF, RTL-SDR) starts again by itself, with the same frequency, gain and mode. Transmitting stays off until you start it.
+[0.1.7 2026-12-17 nl]
+- **Bandplan**: een gekleurde strook onder de waterval toont waarvoor de frequenties dienen, van 150 kHz tot 6 GHz: amateurbanden met hun delen, omroep, luchtvaart, scheepvaart, CB en PMR446, mobiele telefoon, satellieten en meer. Tik op de strook voor een lijst; een tik op een regel stemt erop af en zet de modus. Ook via BAND > Bandplan.
+- **Eigen bandplan**: het plan is een tekstbestand (bandplan.txt) dat je kunt aanpassen; een update overschrijft je wijzigingen nooit. Instellingen > Ontvangst zet de strook aan of uit en leest het bestand opnieuw.
+- **Servicelog**: bevat nu ook het bandplan.
+- **Radio uitgetrokken**: na het terug insteken start de radio (ADALM-Pluto, LimeSDR, HackRF, RTL-SDR) vanzelf weer, met dezelfde frequentie, versterking en modus. Zenden blijft uit tot je het zelf start.
+[0.1.6 2026-12-17 en]
+- **Service log**: the program keeps a log to find the cause of problems, with extra attention for sound and microphone. Settings tab Update exports it as one file, together with your settings (without passwords and keys): to a USB stick on the Raspberry Pi, to a folder on the PC.
+- **Release notes**: those of the installed version can be read at any time, also without a newer version (settings tab Update).
+- **PC**: after a double click the program now also comes back when it restarts by itself, for example after changing the language.
+- **About**: also shows the computer (system, memory, free memory, storage, temperature) and the connected devices.
+- **Test**: a new settings tab checks what is connected: radio, speed of its connection, sound, microphone, touch screen, knobs, GPS, internet, Bluetooth, camera, USB stick, storage and power supply. It says what to do when something does not work. Nothing is transmitted.
+- **Camera** (Raspberry Pi): internal video channels no longer appear in the DATV camera list as USB cameras.
+- **Volume**: a second slider sets the own volume of the headset or sound card, which is often at half. It is remembered.
+[0.1.6 2026-12-17 nl]
+- **Servicelog**: het programma houdt een log bij om de oorzaak van problemen te vinden, met extra aandacht voor geluid en microfoon. Het tabblad Update exporteert het als één bestand, samen met je instellingen (zonder wachtwoorden en sleutels): op de Raspberry Pi naar een USB-stick, op de PC naar een map.
+- **Release notes**: die van de geïnstalleerde versie zijn altijd te lezen, ook als er geen nieuwere versie is (tabblad Update).
+- **PC**: na een dubbelklik komt het programma nu ook terug als het vanzelf opnieuw start, bijvoorbeeld na het wijzigen van de taal.
+- **Over**: toont nu ook de computer (systeem, geheugen, vrij geheugen, opslag, temperatuur) en de aangesloten apparaten.
+- **Test**: een nieuw tabblad in de instellingen kijkt na of wat er aangesloten is werkt: radio, snelheid van de verbinding, geluid, microfoon, aanraakscherm, knoppen, gps, internet, Bluetooth, camera, USB-stick, opslag en voeding. Het zegt wat je kunt doen als iets niet werkt. Er wordt niets uitgezonden.
+- **Camera** (Raspberry Pi): interne videokanalen staan niet meer als USB-camera in de cameralijst van DATV.
+- **Volume**: een tweede schuif regelt het eigen volume van de headset of geluidskaart, dat vaak maar half open staat. Het wordt onthouden.
+[0.1.5 2026-12-17 en]
+- **Decoder view**: the bar above the spectrum (CENTER / FIX, HOLD, speed, reference level, averaging, peak hold, look) is now there too, with shorter names.
+- **Spectrum**: tap the text at the top right (such as 200 kHz / 10 dB) for the next span: narrower each time, after 16 kHz the full width again.
+- **Transmit power**: remembered, also after a restart, separately for the radio, the decoders, DATV and each instrument, and for each kind of radio. Nothing transmits by itself.
+- **Mouse wheel**: with the pointer on VOLUME, TX POWER, SQL or PRE-GAIN the wheel changes that value.
+- **Spectrum / waterfall**: drag the border between them up or down; double tap = the normal place.
+- **Clock**: the date and the texts beside the time no longer move with every second.
+- **Settings**: a copy is made before every update, and settings of an earlier version in another place are taken over. Settings tab Update has a button for the factory settings; you can put your own settings back afterwards.
+[0.1.5 2026-12-17 nl]
+- **Decoderweergave**: de balk boven het spectrum (CENTER / FIX, HOLD, snelheid, referentieniveau, middelen, pieken vasthouden, uitzicht) staat er nu ook, met kortere namen.
+- **Spectrum**: tik op de tekst rechtsboven (zoals 200 kHz / 10 dB) voor de volgende bandbreedte: telkens smaller, na 16 kHz weer de volle breedte.
+- **Zendvermogen**: wordt onthouden, ook na een herstart, apart voor de radio, de decoders, DATV en elk meetinstrument, en per soort radio. Er wordt niets vanzelf verzonden.
+- **Muiswiel**: met de aanwijzer op VOLUME, TX-VERMOGEN, SQL of PRE-GAIN wijzigt het wiel die waarde.
+- **Spectrum / waterval**: versleep de scheiding ertussen naar boven of onder; dubbele tik = de gewone plaats.
+- **Klok**: de datum en de teksten naast de tijd verschuiven niet meer elke seconde.
+- **Instellingen**: voor elke update wordt een kopie gemaakt, en instellingen van een vroegere versie op een andere plaats worden overgenomen. Het tabblad Update heeft een knop voor de fabrieksinstellingen; daarna kun je je eigen instellingen nog terugzetten.
+[0.1.4 2026-12-17 en]
+- **Update tab**: shows which radio is in use and its firmware version (ADALM-Pluto, LimeSDR, HackRF One; an RTL-SDR has none).
+- **Keyboard**: the arrow keys move through all menus and screens, **Enter** chooses, **Esc** closes a menu.
+- **Mouse**: the wheel scrolls the list under the pointer (now also in the Windows version); scroll bars are wider and can be dragged.
+- **Settings**: the tab bar always follows the open tab; arrows at its ends show that there are more tabs.
+- **Menus**: the keys fill the whole width in straight columns.
+- **CTCSS**: the tones for receive and transmit moved from the settings to the squelch window (tap **SQL** in mode FM). With a receive tone the tone alone opens the squelch; the level counts again when it is off.
+- **PRE-GAIN** (was GAIN): now a label at the top. Tap = slider, double tap = 0 dB, red = 0 dB. Its old key is empty for now.
+- **Broadcast FM (WFM)**: RDS (station name, kind of programme, radio text) at the bottom of the waterfall, and stereo sound; the STEREO / MONO label switches.
+- **Headset**: hold **Volume +** or **Volume -** and the volume keeps changing.
+- **Spectrum and waterfall**: new look (line, white or coloured), a frequency scale, peak hold, hold, speed, reference level, averaging and CENTER / FIX in a bar above it. Zooming in now really measures finer, down to 16 kHz wide.
+- **Red line**: returns to the middle of the screen when you let go or stop turning; spectrum and waterfall move along. Signals in the waterfall no longer jump sideways a little when you tune.
+- **Windows version**: no longer stops when Windows switches to another sound device.
+[0.1.4 2026-12-17 nl]
+- **Tab Update**: toont welke radio in gebruik is en zijn firmwareversie (ADALM-Pluto, LimeSDR, HackRF One; een RTL-SDR heeft er geen).
+- **Toetsenbord**: met de pijltjes ga je door alle menu's en schermen, **Enter** kiest, **Esc** sluit een menu.
+- **Muis**: het wiel schuift door de lijst onder de aanwijzer (nu ook in de Windows-versie); schuifbalken zijn breder en te verslepen.
+- **Instellingen**: de tabbalk volgt altijd het open tabblad; pijlen aan de uiteinden tonen dat er nog tabbladen zijn.
+- **Menu's**: de toetsen vullen de hele breedte in rechte kolommen.
+- **CTCSS**: de tonen voor ontvangen en zenden zijn verhuisd van de instellingen naar het squelchvenster (tik op **SQL** in modus FM). Met een ontvangsttoon opent alleen die toon de squelch; het niveau geldt weer als hij uit staat.
+- **PRE-GAIN** (vroeger GAIN): nu een label bovenaan. Tik = schuif, dubbele tik = 0 dB, rood = 0 dB. De oude toets is voorlopig leeg.
+- **FM-omroep (WFM)**: RDS (zendernaam, soort programma, radiotekst) onderaan de waterval, en stereogeluid; het label STEREO / MONO schakelt.
+- **Headset**: houd **Volume +** of **Volume -** ingedrukt en het volume loopt door.
+- **Spectrum en waterval**: nieuw uitzicht (lijn, wit of gekleurd), een frequentieschaal, en in een balk erboven pieken vasthouden, stilzetten, snelheid, referentieniveau, middelen en CENTER / FIX. Inzoomen meet nu echt fijner, tot 16 kHz breed.
+- **Rode lijn**: gaat terug naar het midden van het scherm als je loslaat of stopt met draaien; spectrum en waterval schuiven mee. Signalen in de waterval verspringen niet meer een beetje bij het afstemmen.
+- **Windows-versie**: stopt niet meer als Windows naar een ander geluidsapparaat overschakelt.
+[0.1.3 2026-12-16 en]
+- **USB keyboard and mouse**: they now also work when plugged in while the program runs. The keyboard types letters, digits and accents in the layout of the Raspberry Pi (AZERTY, QWERTY ...).
+- **Mouse**: a normal arrow as pointer; the wheel scrolls lists and tunes.
+- **Keypad**: on an AZERTY keyboard the digit row works without Shift.
+- **Privacy**: keys of a keyboard are no longer written to the system log.
+- **Band**: **Custom frequency...** in the list lets you type any frequency.
+[0.1.3 2026-12-16 nl]
+- **USB-toetsenbord en muis**: ze werken nu ook als je ze insteekt terwijl het programma draait. Het toetsenbord typt letters, cijfers en accenten in de indeling van de Raspberry Pi (AZERTY, QWERTY ...).
+- **Muis**: een gewone pijl als aanwijzer; het wiel schuift door lijsten en stemt af.
+- **Toetsenblok**: op een AZERTY-toetsenbord werkt de cijferrij zonder Shift.
+- **Privacy**: toetsen van een toetsenbord komen niet meer in het systeemlogboek.
+- **Band**: met **Eigen frequentie...** in de lijst typ je zelf een frequentie.
+[0.1.2 2026-12-16 en]
+- **Raspberry Pi OS Trixie**: the program now runs on the current Raspberry Pi OS Lite (64-bit). There are no new versions for Bookworm (Legacy) any more.
+- **Help**: the installation page is about Trixie.
+- **Updates**: an older version can never be installed over a newer one.
+[0.1.2 2026-12-16 nl]
+- **Raspberry Pi OS Trixie**: het programma draait nu op het huidige Raspberry Pi OS Lite (64-bit). Voor Bookworm (Legacy) komen er geen nieuwe versies meer.
+- **Help**: de installatiepagina gaat over Trixie.
+- **Updates**: een oudere versie kan nooit over een nieuwere heen gezet worden.
+[0.1.1 2026-12-16 en]
+A small version, also to try out updating.
+- **Welcome screen**: shows the callsign of the maker, ON4BDH; your own callsign is shown large once it is filled in.
+- **Help**: clearer instructions for installing on a Raspberry Pi.
+- **Updates**: choose how often the program looks for a new version: never, 1 hour, 1 day, 7 days or 1 month.
+[0.1.1 2026-12-16 nl]
+Een kleine versie, ook om het bijwerken te proberen.
+- **Opstartscherm**: toont de roepnaam van de maker, ON4BDH; je eigen roepnaam staat er groot zodra hij ingevuld is.
+- **Help**: duidelijkere uitleg voor het installeren op een Raspberry Pi.
+- **Updates**: kies hoe vaak het programma naar een nieuwe versie zoekt: nooit, 1 uur, 1 dag, 7 dagen of 1 maand.
+[0.1.0 2026-12-16 en]
+First release for the Raspberry Pi.
+- Receiver and transmitter for the ADALM-Pluto, LimeSDR, HackRF One and RTL-SDR.
+- **Digital modes**: CW, FT8, FT4, WSPR, JS8, PSK, RTTY, SSTV, APRS, MeshCore, Meshtastic and more.
+- **DATV** for QO-100, also with a camera; the camera picture can be rotated.
+- **Measuring instruments**: spectrum analyser, generator, network analyser, power meter, tester.
+- **World clock** with day and night: tap a clock.
+- **Updates** from inside the program: Settings, tab Update.
+[0.1.0 2026-12-16 nl]
+Eerste uitgave voor de Raspberry Pi.
+- Ontvanger en zender voor de ADALM-Pluto, LimeSDR, HackRF One en RTL-SDR.
+- **Digitale modes**: CW, FT8, FT4, WSPR, JS8, PSK, RTTY, SSTV, APRS, MeshCore, Meshtastic en meer.
+- **DATV** voor QO-100, ook met een camera; het camerabeeld kan gedraaid worden.
+- **Meetinstrumenten**: spectrumanalyzer, generator, netwerkanalyzer, vermogensmeter, tester.
+- **Wereldklok** met dag en nacht: tik op een klok.
+- **Updates** vanuit het programma: Instellingen, tab Update.
