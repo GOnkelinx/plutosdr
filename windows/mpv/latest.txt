@@ -1,0 +1,7 @@
+pluto-radio-mpv 1
+version=20261210-git-afd386480c
+file=libmpv-20261210-git-afd386480c.zip
+size=47833356
+sha256=0e8220970bb5a8d84708938d468d69b08413309cf4f1cb5dda22bd9489a17563
+dll_size=123267584
+dll_sha256=0cdea144d82472c0fa7b74e6184d30cbea123d2bcad9f4f8dec9bded4fccb62a
